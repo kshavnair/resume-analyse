@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Intelligence App</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <p class="kicker">AI Career Advisor</p>
+      <div id="llm-badge" class="llm-badge pending">Checking LLM status...</div>
+      <h1>Resume + Portfolio Analyzer</h1>
+      <p class="subtitle">
+        Upload a resume to get ATS score, market-fit insights, keyword coverage,
+        portfolio feedback, and next-skill recommendations.
+      </p>
+    </section>
+
+    <section class="panel">
+      <form id="analyzer-form">
+        <label class="field">
+          <span>Resume File (PDF / DOCX / TXT)</span>
+          <input id="resume" type="file" name="resume" accept=".pdf,.docx,.txt" required />
+        </label>
+
+        <label class="field">
+          <span>Target Role</span>
+          <select id="target_role" name="target_role">
+            <option value="data_scientist">Data Scientist</option>
+            <option value="software_developer">Software Developer</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>GitHub Username (optional)</span>
+          <input id="github_username" type="text" name="github_username" placeholder="e.g. kshavnair" />
+        </label>
+
+        <label class="field checkbox-row">
+          <input id="use_llm" type="checkbox" name="use_llm" />
+          <span>Use AI generation mode (requires OPENAI_API_KEY)</span>
+        </label>
+
+        <label class="field">
+          <span>Response Variation</span>
+          <select id="variation_mode" name="variation_mode">
+            <option value="low">Low (more stable)</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High (more varied)</option>
+          </select>
+        </label>
+
+        <div class="button-row">
+          <button id="submit-btn" type="submit">Analyze Resume</button>
+          <button id="rewrite-btn" type="button" class="secondary">Generate Improved Resume</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="status" class="status hidden"></section>
+    <section id="results" class="results hidden"></section>
+    <section id="rewrite-result" class="results hidden"></section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
